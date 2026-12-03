@@ -82,15 +82,20 @@ fun CalendarScreen(
                     Modifier.fillMaxWidth().padding(vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TextButton(onClick = onPrevious) { Text("‹") }
+                    TextButton(onClick = onPrevious) {
+                        Text("‹", style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                    }
                     val calendarLocale = if (Locale.getDefault().language == "sr") Locale.forLanguageTag("sr-Latn") else Locale.getDefault()
                     Text(
                         state.month.format(DateTimeFormatter.ofPattern("LLLL yyyy", calendarLocale)),
                         modifier = Modifier.weight(1f),
                         textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.titleLarge
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
                     )
-                    TextButton(onClick = onNext) { Text("›") }
+                    TextButton(onClick = onNext) {
+                        Text("›", style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                    }
                 }
             }
             items(DayOfWeek.entries) {
