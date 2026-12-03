@@ -18,7 +18,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             val vm: MainViewModel = koinViewModel()
             val theme by vm.themeMode.collectAsStateWithLifecycle()
-            ShiftTrackerTheme(theme) { AppNavHost() }
+            val showOnboarding by vm.showOnboarding.collectAsStateWithLifecycle()
+            ShiftTrackerTheme(theme) {
+                AppNavHost(showOnboarding = showOnboarding, onDismissOnboarding = vm::markOnboardingSeen)
+            }
         }
     }
 }

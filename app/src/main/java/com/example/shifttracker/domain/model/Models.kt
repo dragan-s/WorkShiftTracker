@@ -13,7 +13,11 @@ data class WorkEntry(val date: LocalDate, val status: WorkStatus)
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
-data class TrackingSettings(val trackingStartDate: LocalDate, val themeMode: ThemeMode)
+data class TrackingSettings(
+    val trackingStartDate: LocalDate,
+    val themeMode: ThemeMode,
+    val hasSeenOnboarding: Boolean = false
+)
 
 enum class TrackingState { BEFORE_START, TRACKED, FUTURE }
 

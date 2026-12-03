@@ -15,6 +15,10 @@ class UpdateThemeModeUseCase(private val repository: SettingsRepository) {
     suspend operator fun invoke(mode: ThemeMode) = repository.setThemeMode(mode)
 }
 
+class MarkOnboardingSeenUseCase(private val repository: SettingsRepository) {
+    suspend operator fun invoke() = repository.setHasSeenOnboarding(true)
+}
+
 /** Only touches DataStore: existing work entries are never modified or deleted. */
 class UpdateTrackingStartDateUseCase(
     private val repository: SettingsRepository,

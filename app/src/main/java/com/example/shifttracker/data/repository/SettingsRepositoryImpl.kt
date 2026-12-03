@@ -2,6 +2,7 @@ package com.example.shifttracker.data.repository
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -21,6 +22,7 @@ class SettingsRepositoryImpl(
     private object Keys {
         val START_DATE = longPreferencesKey("tracking_start_date")   // epoch day
         val THEME = stringPreferencesKey("theme_mode")
+        val HAS_SEEN_ONBOARDING = booleanPreferencesKey("has_seen_onboarding")
     }
 
     override val settings: Flow<TrackingSettings> = dataStore.data.map { p ->
@@ -28,7 +30,8 @@ class SettingsRepositoryImpl(
             trackingStartDate = p[Keys.START_DATE]?.let(LocalDate::ofEpochDay) ?: dateProvider.today(),
             themeMode = p[Keys.THEME]
                 ?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
-                ?: ThemeMode.SYSTEM
+                ?: ThemeMode.SYSTEM,
+            hasSeenOnboarding = p[Keys.HAS_SEEN_ONBOARDING] ?: false
         )
     }
 
@@ -38,6 +41,10 @@ class SettingsRepositoryImpl(
 
     override suspend fun setThemeMode(mode: ThemeMode) {
         dataStore.edit { it[Keys.THEME] = mode.name }
+    }
+
+    override suspend fun setHasSeenOnboarding(seen: Boolean) {
+        dataStore.edit { it[Keys.HAS_SEEN_ONBOARDING] = seen }
     }
 
     override suspend fun ensureInitialized() {

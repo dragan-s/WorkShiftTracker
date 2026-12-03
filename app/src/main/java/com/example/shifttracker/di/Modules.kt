@@ -39,6 +39,7 @@ val domainModule = module {
     factoryOf(::SaveWorkEntryUseCase)
     factoryOf(::ObserveTrackingSettingsUseCase)
     factoryOf(::UpdateThemeModeUseCase)
+    factoryOf(::MarkOnboardingSeenUseCase)
     factoryOf(::UpdateTrackingStartDateUseCase)
 }
 

@@ -41,4 +41,7 @@
     <string name="holiday_vidovdan">Vidovdan</string>
     <string name="holiday_wwii_victims">Remembrance Day of Serbian WWII Victims</string>
     <string name="holiday_substitute">Substitute non-working day</string>
+    <string name="onboarding_title">Welcome to Work Shift Tracker</string>
+    <string name="onboarding_desc">This app helps you easily track your work shifts (first, second, third shift), sick leaves, days off, and annual leaves.\n\nTap any day in the calendar to record or change its status. You can view monthly statistics and adjust preferences in Settings.</string>
+    <string name="onboarding_button">Got it</string>
 </resources>

@@ -15,5 +15,6 @@ interface SettingsRepository {
     val settings: Flow<TrackingSettings>
     suspend fun setTrackingStartDate(date: LocalDate)
     suspend fun setThemeMode(mode: ThemeMode)
+    suspend fun setHasSeenOnboarding(seen: Boolean)
     suspend fun ensureInitialized()
 }
