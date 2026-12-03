@@ -12,6 +12,8 @@ An offline-first Android application designed to effortlessly track work shifts,
 - **Customizable Tracking Start Date**: Set your tracking start date and view historical statistics without losing data.
 - **Theme Support**: System, Light, and Dark theme modes.
 - **Full Localization**: Fully localized in English and Serbian (Latin script).
+- **Robust State Restoration**: ViewModel state preservation across system process death via `SavedStateHandle`.
+- **Enhanced Material 3 UI**: Color-coded shift selection dialogs and detailed statistics cards with status indicator dots.
 
 ---
 
