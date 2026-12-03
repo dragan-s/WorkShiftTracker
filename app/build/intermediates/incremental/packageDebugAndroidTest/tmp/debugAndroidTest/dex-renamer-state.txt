@@ -1,4 +1,0 @@
-#Wed Dec 02 20:24:35 CET 2026
-base.0=/media/dragan/data1/projects/WorkShiftTracker/app/build/intermediates/dex/debugAndroidTest/mergeProjectDexDebugAndroidTest/0/classes.dex
-path.0=0/classes.dex
-renamed.0=classes.dex
