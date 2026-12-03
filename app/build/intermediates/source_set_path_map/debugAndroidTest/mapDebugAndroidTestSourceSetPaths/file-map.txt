@@ -1,0 +1,4 @@
+com.example.shifttracker.test.app-androidTest-0 /media/dragan/data1/projects/WorkShiftTracker/app/build/generated/res/resValues/androidTest/debug
+com.example.shifttracker.test.app-mergeDebugAndroidTestResources-1 /media/dragan/data1/projects/WorkShiftTracker/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+com.example.shifttracker.test.app-mergeDebugAndroidTestResources-2 /media/dragan/data1/projects/WorkShiftTracker/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+com.example.shifttracker.test.app-debugAndroidTest-3 /media/dragan/data1/projects/WorkShiftTracker/app/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources

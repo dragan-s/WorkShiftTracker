@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Evidencija smena</string>
+    <string name="settings">Podešavanja</string>
+    <string name="back">Nazad</string>
+    <string name="cancel">Otkaži</string>
+    <string name="ok">U redu</string>
+    <string name="change">Promeni</string>
+    <string name="confirm">Potvrdi</string>
+    <string name="working_day">radni dan</string>
+    <string name="statistics">Mesečna statistika</string>
+    <string name="stat_working">Radni dani</string>
+    <string name="stat_non_working">Neradni dani</string>
+    <string name="stat_unrecorded">Neevidentirani dani</string>
+    <string name="stat_public_holidays">Državni praznici</string>
+    <string name="status_first_shift">Prva smena</string>
+    <string name="status_second_shift">Druga smena</string>
+    <string name="status_third_shift">Treća smena</string>
+    <string name="status_sick_leave">Bolovanje</string>
+    <string name="status_day_off">Slobodan dan</string>
+    <string name="status_annual_leave">Godišnji odmor</string>
+    <string name="tracking_start_date">Datum početka praćenja</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Sistemska</string>
+    <string name="theme_light">Svetla</string>
+    <string name="theme_dark">Tamna</string>
+    <string name="confirm_title">Promena datuma početka praćenja?</string>
+    <string name="confirm_message">Statistika će se računati od %1$s. Postojeći unosi se čuvaju i ništa se ne briše.</string>
+    <string name="holiday_new_year_1">Nova godina</string>
+    <string name="holiday_new_year_2">Nova godina (2. dan)</string>
+    <string name="holiday_orthodox_christmas">Božić</string>
+    <string name="holiday_statehood_1">Dan državnosti</string>
+    <string name="holiday_statehood_2">Dan državnosti (2. dan)</string>
+    <string name="holiday_good_friday">Veliki petak</string>
+    <string name="holiday_easter_sunday">Uskrs</string>
+    <string name="holiday_easter_monday">Uskršnji ponedeljak</string>
+    <string name="holiday_labour_1">Praznik rada</string>
+    <string name="holiday_labour_2">Praznik rada (2. dan)</string>
+    <string name="holiday_armistice">Dan primirja u Prvom svetskom ratu</string>
+    <string name="holiday_holocaust">Dan sećanja na žrtve Holokausta</string>
+    <string name="holiday_vidovdan">Vidovdan</string>
+    <string name="holiday_wwii_victims">Dan sećanja na srpske žrtve u Drugom svetskom ratu</string>
+    <string name="holiday_substitute">Neradni dan (prenos praznika)</string>
+</resources>

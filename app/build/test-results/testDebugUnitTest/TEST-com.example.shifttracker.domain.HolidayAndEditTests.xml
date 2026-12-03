@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.shifttracker.domain.HolidayAndEditTests" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-02T19:11:59" hostname="dragan-System-Product-Name" time="0.047">
+  <properties/>
+  <testcase name="commemorativeDaysAreWorking" classname="com.example.shifttracker.domain.HolidayAndEditTests" time="0.036"/>
+  <testcase name="statisticsExcludeUntrackedAndOverlapHolidays" classname="com.example.shifttracker.domain.HolidayAndEditTests" time="0.008"/>
+  <testcase name="orthodoxEasterDates" classname="com.example.shifttracker.domain.HolidayAndEditTests" time="0.001"/>
+  <testcase name="newYearOnSundayMovesToJan3" classname="com.example.shifttracker.domain.HolidayAndEditTests" time="0.0"/>
+  <testcase name="editPolicy" classname="com.example.shifttracker.domain.HolidayAndEditTests" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

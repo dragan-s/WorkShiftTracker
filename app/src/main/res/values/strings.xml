@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Work Shift Tracker</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="change">Change</string>
+    <string name="confirm">Confirm</string>
+    <string name="working_day">working day</string>
+    <string name="statistics">Monthly statistics</string>
+    <string name="stat_working">Working days</string>
+    <string name="stat_non_working">Non-working days</string>
+    <string name="stat_unrecorded">Unrecorded days</string>
+    <string name="stat_public_holidays">Public holidays</string>
+    <string name="status_first_shift">First shift</string>
+    <string name="status_second_shift">Second shift</string>
+    <string name="status_third_shift">Third shift</string>
+    <string name="status_sick_leave">Sick leave</string>
+    <string name="status_day_off">Day off</string>
+    <string name="status_annual_leave">Annual leave</string>
+    <string name="tracking_start_date">Tracking start date</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="confirm_title">Change tracking start date?</string>
+    <string name="confirm_message">Statistics will count days from %1$s. Existing records are kept and nothing is deleted.</string>
+    <string name="holiday_new_year_1">New Year\'s Day</string>
+    <string name="holiday_new_year_2">New Year (2nd day)</string>
+    <string name="holiday_orthodox_christmas">Orthodox Christmas</string>
+    <string name="holiday_statehood_1">Statehood Day</string>
+    <string name="holiday_statehood_2">Statehood Day (2nd day)</string>
+    <string name="holiday_good_friday">Orthodox Good Friday</string>
+    <string name="holiday_easter_sunday">Orthodox Easter</string>
+    <string name="holiday_easter_monday">Orthodox Easter Monday</string>
+    <string name="holiday_labour_1">Labour Day</string>
+    <string name="holiday_labour_2">Labour Day (2nd day)</string>
+    <string name="holiday_armistice">Armistice Day</string>
+    <string name="holiday_holocaust">Holocaust Remembrance Day</string>
+    <string name="holiday_vidovdan">Vidovdan</string>
+    <string name="holiday_wwii_victims">Remembrance Day of Serbian WWII Victims</string>
+    <string name="holiday_substitute">Substitute non-working day</string>
+</resources>
