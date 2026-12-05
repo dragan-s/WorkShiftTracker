@@ -23,7 +23,7 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 
 val dataModule = module {
-    single { Room.databaseBuilder(androidContext(), AppDatabase::class.java, "shift_tracker.db").build() }
+    single { Room.databaseBuilder(androidContext(), AppDatabase::class.java, "shift_tracker.db").addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3).build() }
     single { get<AppDatabase>().workEntryDao() }
     single { androidContext().settingsDataStore }
     singleOf(::WorkEntryRepositoryImpl) bind WorkEntryRepository::class

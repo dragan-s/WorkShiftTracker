@@ -9,7 +9,13 @@ enum class WorkStatus(val isWorking: Boolean) {
     SICK_LEAVE(false), DAY_OFF(false), ANNUAL_LEAVE(false)
 }
 
-data class WorkEntry(val date: LocalDate, val status: WorkStatus)
+data class WorkEntry(
+    val date: LocalDate,
+    val primaryStatus: WorkStatus,
+    val primaryHours: Int = 8,
+    val secondaryStatus: WorkStatus? = null,
+    val secondaryHours: Int = 0
+)
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
@@ -25,8 +31,11 @@ enum class EditCheck { EDITABLE, FUTURE_DATE, PREVIOUS_MONTH, BEFORE_TRACKING_ST
 
 data class CalendarDay(
     val date: LocalDate,
-    val status: WorkStatus?,          // null = unrecorded
-    val holiday: Holiday?,
+    val primaryStatus: WorkStatus?,          // null = unrecorded
+    val primaryHours: Int = 8,
+    val secondaryStatus: WorkStatus? = null,
+    val secondaryHours: Int = 0,
+    val holiday: Holiday? = null,
     val trackingState: TrackingState,
     val isToday: Boolean,
     val editCheck: EditCheck
@@ -40,9 +49,10 @@ data class MonthlyStatistics(
     val daysOff: Int = 0,
     val annualLeave: Int = 0,
     val publicHolidays: Int = 0,
-    val unrecordedDays: Int = 0
+    val unrecordedDays: Int = 0,
+    val totalWorkingHours: Int = 0,
+    val workingDays: Int = 0
 ) {
-    val workingDays get() = firstShifts + secondShifts + thirdShifts
     val nonWorkingDays get() = sickLeave + daysOff + annualLeave
 }
 

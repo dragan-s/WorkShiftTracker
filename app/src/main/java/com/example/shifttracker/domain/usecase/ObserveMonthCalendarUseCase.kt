@@ -23,13 +23,17 @@ class ObserveMonthCalendarUseCase(
             entries.observeEntries(month.atDay(1), month.atEndOfMonth()),
             settings.settings
         ) { list, s ->
-            val byDate = list.associate { it.date to it.status }
+            val byDate = list.associate { it.date to it }
             val start = s.trackingStartDate
             val days = (1..month.lengthOfMonth()).map { n ->
                 val date = month.atDay(n)
+                val entry = byDate[date]
                 CalendarDay(
                     date = date,
-                    status = byDate[date],
+                    primaryStatus = entry?.primaryStatus,
+                    primaryHours = entry?.primaryHours ?: 8,
+                    secondaryStatus = entry?.secondaryStatus,
+                    secondaryHours = entry?.secondaryHours ?: 0,
                     holiday = holidayMap[date],
                     trackingState = when {
                         date < start -> TrackingState.BEFORE_START

@@ -33,6 +33,7 @@ fun StatisticsCard(stats: MonthlyStatistics, modifier: Modifier = Modifier) {
 
             // General days section
             StatRow(stringResource(R.string.stat_working), stats.workingDays)
+            StatRow(stringResource(R.string.stat_working_hours), stats.totalWorkingHours)
             StatRow(stringResource(R.string.stat_non_working), stats.nonWorkingDays)
             StatRow(stringResource(R.string.stat_unrecorded), stats.unrecordedDays)
 

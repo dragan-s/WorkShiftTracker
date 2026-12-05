@@ -32,14 +32,40 @@ fun DayCell(day: CalendarDayUi, onClick: () -> Unit, modifier: Modifier = Modifi
             .padding(2.dp)
             .alpha(if (day.isInTrackingPeriod) 1f else 0.38f)
             .clip(shape)
-            .background(day.status?.color() ?: Color.Transparent)
             .then(if (day.isToday) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, shape) else Modifier)
             .clickable(enabled = day.isEditable, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
+        if (day.secondaryStatus != null && day.secondaryHours > 0 && day.status != null) {
+            Column(Modifier.fillMaxSize()) {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .weight(day.hours.toFloat())
+                        .background(day.status.color())
+                )
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .weight(day.secondaryHours.toFloat())
+                        .background(day.secondaryStatus.color())
+                )
+            }
+        } else {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(day.status?.color() ?: Color.Transparent)
+            )
+        }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(day.date.dayOfMonth.toString(), color = textColor, style = MaterialTheme.typography.bodyLarge)
-            Text(day.status?.shortCode().orEmpty(), color = textColor, style = MaterialTheme.typography.labelSmall)
+            val codeText = if (day.secondaryStatus != null && day.secondaryHours > 0) {
+                "${day.status?.shortCode()}/${day.secondaryStatus.shortCode()}"
+            } else {
+                day.status?.shortCode().orEmpty()
+            }
+            Text(codeText, color = textColor, style = MaterialTheme.typography.labelSmall)
         }
         if (day.holiday != null) {
             Box(

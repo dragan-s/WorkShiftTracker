@@ -5,11 +5,14 @@
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
     <string name="ok">OK</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
     <string name="change">Change</string>
     <string name="confirm">Confirm</string>
     <string name="working_day">working day</string>
     <string name="statistics">Monthly statistics</string>
     <string name="stat_working">Working days</string>
+    <string name="stat_working_hours">Working hours</string>
     <string name="stat_non_working">Non-working days</string>
     <string name="stat_unrecorded">Unrecorded days</string>
     <string name="stat_public_holidays">Public holidays</string>
@@ -45,4 +48,11 @@
     <string name="onboarding_desc">This app helps you easily track your work shifts (first, second, third shift), sick leaves, days off, and annual leaves.\n\nTap any day in the calendar to record or change its status. You can view monthly statistics and adjust preferences in Settings.</string>
     <string name="onboarding_button">Got it</string>
     <string name="status_selected">Selected</string>
+    <string name="dialog_hours_title">Working hours</string>
+    <string name="dialog_hours_message">Enter number of working hours:</string>
+    <string name="ask_secondary_title">Add Inter-shift?</string>
+    <string name="ask_secondary_message">Would you like to add a secondary shift (inter-shift) for this day?</string>
+    <string name="dialog_secondary_hours_title">Secondary shift hours</string>
+    <string name="dialog_secondary_hours_message">Enter number of working hours for the secondary shift:</string>
+    <string name="select_secondary_status_title">Select secondary shift</string>
 </resources>

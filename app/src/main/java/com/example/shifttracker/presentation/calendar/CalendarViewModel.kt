@@ -43,11 +43,15 @@ class CalendarViewModel(
 
     private val savedDialogEpochDay = savedStateHandle.get<Long>(KEY_DIALOG_DATE)
     private val dialogDate = MutableStateFlow(savedDialogEpochDay?.let { LocalDate.ofEpochDay(it) })
+    private val dialogStepState = MutableStateFlow<CalendarDialogStep?>(null)
 
     val uiState: StateFlow<CalendarUiState> =
         combine(month, today) { m, t -> m to t }
             .flatMapLatest { (m, t) -> observeMonth(m, t) }
-            .combine(dialogDate) { calendar, dialog -> calendar.toUiState(dialog) }
+            .combine(dialogDate) { calendar, dialog -> calendar to dialog }
+            .combine(dialogStepState) { (calendar, dialog), step ->
+                calendar.toUiState(dialog, step)
+            }
             .stateIn(
                 viewModelScope,
                 SharingStarted.WhileSubscribed(5_000),
@@ -76,20 +80,65 @@ class CalendarViewModel(
         if (editable) {
             dialogDate.value = date
             savedStateHandle[KEY_DIALOG_DATE] = date.toEpochDay()
+            dialogStepState.value = null
         }
     }
 
     fun onStatusSelected(status: WorkStatus) {
-        val date = dialogDate.value ?: return
-        viewModelScope.launch {
-            saveEntry(date, status)   // domain re-validates the date
+        val date = dialogDate.value ?: savedStateHandle.get<Long>(KEY_DIALOG_DATE)?.let { LocalDate.ofEpochDay(it) } ?: return
+        if (status == WorkStatus.FIRST_SHIFT || status == WorkStatus.SECOND_SHIFT || status == WorkStatus.THIRD_SHIFT) {
+            val currentDay = uiState.value.days.firstOrNull { it.date == date }
+            val initialHours = if (currentDay?.status == status) currentDay.hours else 8
             dialogDate.value = null
             savedStateHandle.remove<Long>(KEY_DIALOG_DATE)
+            dialogStepState.value = CalendarDialogStep.PrimaryHours(date, status, initialHours)
+        } else {
+            dialogDate.value = null
+            savedStateHandle.remove<Long>(KEY_DIALOG_DATE)
+            dialogStepState.value = null
+            viewModelScope.launch {
+                saveEntry(date, status, 0, null, 0)
+            }
+        }
+    }
+
+    fun onPrimaryHoursConfirmed(hours: Int) {
+        val step = dialogStepState.value as? CalendarDialogStep.PrimaryHours ?: return
+        dialogStepState.value = CalendarDialogStep.AskSecondary(step.date, step.status, hours)
+    }
+
+    fun onAskSecondaryResult(addSecondary: Boolean) {
+        val step = dialogStepState.value as? CalendarDialogStep.AskSecondary ?: return
+        if (addSecondary) {
+            dialogStepState.value = CalendarDialogStep.SecondaryStatus(step.date, step.primaryStatus, step.primaryHours)
+        } else {
+            dialogDate.value = null
+            savedStateHandle.remove<Long>(KEY_DIALOG_DATE)
+            dialogStepState.value = null
+            viewModelScope.launch {
+                saveEntry(step.date, step.primaryStatus, step.primaryHours, null, 0)
+            }
+        }
+    }
+
+    fun onSecondaryStatusSelected(secondaryStatus: WorkStatus) {
+        val step = dialogStepState.value as? CalendarDialogStep.SecondaryStatus ?: return
+        dialogStepState.value = CalendarDialogStep.SecondaryHours(step.date, step.primaryStatus, step.primaryHours, secondaryStatus, 4)
+    }
+
+    fun onSecondaryHoursConfirmed(secondaryHours: Int) {
+        val step = dialogStepState.value as? CalendarDialogStep.SecondaryHours ?: return
+        dialogDate.value = null
+        savedStateHandle.remove<Long>(KEY_DIALOG_DATE)
+        dialogStepState.value = null
+        viewModelScope.launch {
+            saveEntry(step.date, step.primaryStatus, step.primaryHours, step.secondaryStatus, secondaryHours)
         }
     }
 
     fun onDialogDismiss() {
         dialogDate.value = null
         savedStateHandle.remove<Long>(KEY_DIALOG_DATE)
+        dialogStepState.value = null
     }
 }

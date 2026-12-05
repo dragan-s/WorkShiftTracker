@@ -5,11 +5,14 @@
     <string name="back">Назад</string>
     <string name="cancel">Откажи</string>
     <string name="ok">У реду</string>
+    <string name="yes">Да</string>
+    <string name="no">Не</string>
     <string name="change">Промени</string>
     <string name="confirm">Потврди</string>
     <string name="working_day">радни дан</string>
     <string name="statistics">Месечна статистика</string>
     <string name="stat_working">Радни дани</string>
+    <string name="stat_working_hours">Радни сати</string>
     <string name="stat_non_working">Нерадни дани</string>
     <string name="stat_unrecorded">Неевидентирани дани</string>
     <string name="stat_public_holidays">Државни празници</string>
@@ -45,4 +48,11 @@
     <string name="onboarding_desc">Ова апликација служи за једноставно праћење радних смена (прва, друга, трећа смена), боловања, слободних дана и годишњих одмора.\n\nКликом на било који дан у календару можете евидентирати или променити статус тог дана. У подешавањима можете пратити месечну статистику и прилагодити опције.</string>
     <string name="onboarding_button">Разумем</string>
     <string name="status_selected">Изабрано</string>
+    <string name="dialog_hours_title">Радни сати</string>
+    <string name="dialog_hours_message">Унесите број радних сати:</string>
+    <string name="ask_secondary_title">Додати међусмену?</string>
+    <string name="ask_secondary_message">Да ли желите да додате прелазну смену (међусмену) за овај дан?</string>
+    <string name="dialog_secondary_hours_title">Сати друге смене</string>
+    <string name="dialog_secondary_hours_message">Унесите број радних сати за другу смену:</string>
+    <string name="select_secondary_status_title">Изаберите другу смену</string>
 </resources>

@@ -4,15 +4,17 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -20,9 +22,12 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.shifttracker.R
+import com.example.shifttracker.domain.model.WorkStatus
 import com.example.shifttracker.presentation.components.DayCell
 import com.example.shifttracker.presentation.components.StatisticsCard
 import com.example.shifttracker.presentation.components.StatusDialog
+import com.example.shifttracker.presentation.components.color
+import com.example.shifttracker.presentation.components.labelRes
 import com.example.shifttracker.presentation.components.nameRes
 import org.koin.androidx.compose.koinViewModel
 import java.time.DayOfWeek
@@ -45,6 +50,10 @@ fun CalendarRoute(onOpenSettings: () -> Unit, vm: CalendarViewModel = koinViewMo
         onNext = vm::onNextMonth,
         onDayClick = vm::onDayClick,
         onStatusSelected = vm::onStatusSelected,
+        onPrimaryHoursConfirmed = vm::onPrimaryHoursConfirmed,
+        onAskSecondaryResult = vm::onAskSecondaryResult,
+        onSecondaryStatusSelected = vm::onSecondaryStatusSelected,
+        onSecondaryHoursConfirmed = vm::onSecondaryHoursConfirmed,
         onDialogDismiss = vm::onDialogDismiss,
         onOpenSettings = onOpenSettings
     )
@@ -57,7 +66,11 @@ fun CalendarScreen(
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onDayClick: (java.time.LocalDate) -> Unit,
-    onStatusSelected: (com.example.shifttracker.domain.model.WorkStatus) -> Unit,
+    onStatusSelected: (WorkStatus) -> Unit,
+    onPrimaryHoursConfirmed: (Int) -> Unit,
+    onAskSecondaryResult: (Boolean) -> Unit,
+    onSecondaryStatusSelected: (WorkStatus) -> Unit,
+    onSecondaryHoursConfirmed: (Int) -> Unit,
     onDialogDismiss: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
@@ -94,17 +107,17 @@ fun CalendarScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextButton(onClick = onPrevious) {
-                        Text("‹", style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                        Text("‹", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     }
                     Text(
                         state.month.format(DateTimeFormatter.ofPattern("LLLL yyyy", calendarLocale)),
                         modifier = Modifier.weight(1f),
                         textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                        fontWeight = FontWeight.Bold
                     )
                     TextButton(onClick = onNext) {
-                        Text("›", style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                        Text("›", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -141,5 +154,126 @@ fun CalendarScreen(
             }
         }
         state.dialog?.let { StatusDialog(it, onStatusSelected, onDialogDismiss) }
+
+        // Step 1: Primary Hours Dialog
+        (state.dialogStep as? CalendarDialogStep.PrimaryHours)?.let { step ->
+            var hoursInput by remember(step) { mutableStateOf(step.initialHours.toString()) }
+            AlertDialog(
+                onDismissRequest = onDialogDismiss,
+                title = { Text(stringResource(R.string.dialog_hours_title)) },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(R.string.dialog_hours_message))
+                        OutlinedTextField(
+                            value = hoursInput,
+                            onValueChange = { hoursInput = it.filter { c -> c.isDigit() } },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            singleLine = true
+                        )
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        val h = hoursInput.toIntOrNull() ?: 8
+                        onPrimaryHoursConfirmed(h)
+                    }) {
+                        Text(stringResource(R.string.ok))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = onDialogDismiss) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                }
+            )
+        }
+
+        // Step 2: Ask Secondary Shift (Inter-shift prompt)
+        (state.dialogStep as? CalendarDialogStep.AskSecondary)?.let { _ ->
+            AlertDialog(
+                onDismissRequest = onDialogDismiss,
+                title = { Text(stringResource(R.string.ask_secondary_title)) },
+                text = { Text(stringResource(R.string.ask_secondary_message)) },
+                confirmButton = {
+                    TextButton(onClick = { onAskSecondaryResult(true) }) {
+                        Text(stringResource(R.string.yes))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { onAskSecondaryResult(false) }) {
+                        Text(stringResource(R.string.no))
+                    }
+                }
+            )
+        }
+
+        // Step 3: Secondary Shift Selection Dialog
+        (state.dialogStep as? CalendarDialogStep.SecondaryStatus)?.let { step ->
+            AlertDialog(
+                onDismissRequest = onDialogDismiss,
+                title = { Text(stringResource(R.string.select_secondary_status_title)) },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(WorkStatus.FIRST_SHIFT, WorkStatus.SECOND_SHIFT, WorkStatus.THIRD_SHIFT)
+                            .filter { it != step.primaryStatus }
+                            .forEach { status ->
+                                Surface(
+                                    onClick = { onSecondaryStatusSelected(status) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = MaterialTheme.shapes.medium,
+                                    color = status.color(),
+                                    tonalElevation = 2.dp
+                                ) {
+                                    Text(
+                                        text = stringResource(status.labelRes()),
+                                        modifier = Modifier.padding(16.dp),
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        fontWeight = FontWeight.Medium,
+                                        color = Color.Black
+                                    )
+                                }
+                            }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = onDialogDismiss) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                }
+            )
+        }
+
+        // Step 4: Secondary Hours Dialog
+        (state.dialogStep as? CalendarDialogStep.SecondaryHours)?.let { step ->
+            var hoursInput by remember(step) { mutableStateOf(step.initialHours.toString()) }
+            AlertDialog(
+                onDismissRequest = onDialogDismiss,
+                title = { Text(stringResource(R.string.dialog_secondary_hours_title)) },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(R.string.dialog_secondary_hours_message))
+                        OutlinedTextField(
+                            value = hoursInput,
+                            onValueChange = { hoursInput = it.filter { c -> c.isDigit() } },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            singleLine = true
+                        )
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        val h = hoursInput.toIntOrNull() ?: 4
+                        onSecondaryHoursConfirmed(h)
+                    }) {
+                        Text(stringResource(R.string.ok))
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = onDialogDismiss) {
+                        Text(stringResource(R.string.cancel))
+                    }
+                }
+            )
+        }
     }
 }

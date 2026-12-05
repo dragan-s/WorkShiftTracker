@@ -43,7 +43,15 @@ class HolidayAndEditTests {
 
     @Test fun statisticsExcludeUntrackedAndOverlapHolidays() {
         fun day(d: Int, s: WorkStatus?, state: TrackingState) = CalendarDay(
-            LocalDate.of(2026, 12, d), s, null, state, false, EditCheck.EDITABLE
+            date = LocalDate.of(2026, 12, d),
+            primaryStatus = s,
+            primaryHours = 8,
+            secondaryStatus = null,
+            secondaryHours = 0,
+            holiday = null,
+            trackingState = state,
+            isToday = false,
+            editCheck = EditCheck.EDITABLE
         )
         val stats = CalculateMonthlyStatistics()(
             listOf(
@@ -58,5 +66,35 @@ class HolidayAndEditTests {
         assertEquals(1, stats.nonWorkingDays)
         assertEquals(1, stats.unrecordedDays)
         assertTrue(stats.secondShifts == 0 && stats.thirdShifts == 0)
+    }
+
+    @Test fun statisticsWithSecondaryShift() {
+        val dayWithSecondary = CalendarDay(
+            date = LocalDate.of(2026, 12, 1),
+            primaryStatus = WorkStatus.FIRST_SHIFT,
+            primaryHours = 8,
+            secondaryStatus = WorkStatus.SECOND_SHIFT,
+            secondaryHours = 4,
+            holiday = null,
+            trackingState = TrackingState.TRACKED,
+            isToday = false,
+            editCheck = EditCheck.EDITABLE
+        )
+        val stats = CalculateMonthlyStatistics()(listOf(dayWithSecondary))
+        assertEquals(12, stats.totalWorkingHours)
+        assertEquals(1, stats.firstShifts)
+        assertEquals(1, stats.secondShifts)
+    }
+
+    @Test fun workingDaysWithSecondaryShiftsCalculation() {
+        val days = listOf(
+            CalendarDay(LocalDate.of(2026, 12, 1), WorkStatus.FIRST_SHIFT, 8, null, 0, null, TrackingState.TRACKED, false, EditCheck.EDITABLE),
+            CalendarDay(LocalDate.of(2026, 12, 2), WorkStatus.FIRST_SHIFT, 8, null, 0, null, TrackingState.TRACKED, false, EditCheck.EDITABLE),
+            CalendarDay(LocalDate.of(2026, 12, 3), WorkStatus.FIRST_SHIFT, 8, WorkStatus.SECOND_SHIFT, 4, null, TrackingState.TRACKED, false, EditCheck.EDITABLE),
+            CalendarDay(LocalDate.of(2026, 12, 4), WorkStatus.SECOND_SHIFT, 8, WorkStatus.THIRD_SHIFT, 4, null, TrackingState.TRACKED, false, EditCheck.EDITABLE)
+        )
+        val stats = CalculateMonthlyStatistics()(days)
+        assertEquals(4, stats.workingDays)
+        assertEquals(40, stats.totalWorkingHours)
     }
 }

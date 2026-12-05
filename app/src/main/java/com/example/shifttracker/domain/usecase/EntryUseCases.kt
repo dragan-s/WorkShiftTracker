@@ -27,10 +27,19 @@ class SaveWorkEntryUseCase(
     private val repository: WorkEntryRepository,
     private val validate: ValidateDateEditableUseCase
 ) {
-    suspend operator fun invoke(date: LocalDate, status: WorkStatus): SaveResult {
+    suspend operator fun invoke(
+        date: LocalDate,
+        primaryStatus: WorkStatus,
+        primaryHours: Int = 8,
+        secondaryStatus: WorkStatus? = null,
+        secondaryHours: Int = 0
+    ): SaveResult {
         val check = validate(date)
         if (check != EditCheck.EDITABLE) return SaveResult.Rejected(check)
-        repository.save(WorkEntry(date, status))
+        val pHours = if (primaryStatus.isWorking) primaryHours else 0
+        val sStatus = if (secondaryStatus?.isWorking == true) secondaryStatus else null
+        val sHours = if (sStatus != null) secondaryHours else 0
+        repository.save(WorkEntry(date, primaryStatus, pHours, sStatus, sHours))
         return SaveResult.Saved
     }
 }
