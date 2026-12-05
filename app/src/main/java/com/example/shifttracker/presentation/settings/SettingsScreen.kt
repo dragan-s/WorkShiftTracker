@@ -89,12 +89,17 @@ fun SettingsScreen(
     }
 
     if (state.showDatePicker) {
-        val maxMillis = state.maxDate.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
-        val initial = (state.trackingStartDate ?: state.maxDate).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+        val today = state.maxDate
+        val firstDayOfMonth = today.withDayOfMonth(1)
+        val minMillis = firstDayOfMonth.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+        val maxMillis = today.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+        val startCandidate = state.trackingStartDate ?: today
+        val clampedStart = if (startCandidate < firstDayOfMonth) firstDayOfMonth else if (startCandidate > today) today else startCandidate
+        val initial = clampedStart.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
         val picker = rememberDatePickerState(
             initialSelectedDateMillis = initial,
             selectableDates = object : SelectableDates {
-                override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis <= maxMillis
+                override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis in minMillis..maxMillis
             }
         )
         DatePickerDialog(
