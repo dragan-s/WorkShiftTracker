@@ -61,6 +61,17 @@ fun CalendarScreen(
     onDialogDismiss: () -> Unit,
     onOpenSettings: () -> Unit
 ) {
+    val defaultLocale = Locale.getDefault()
+    val calendarLocale = if (defaultLocale.language == "sr") {
+        if (defaultLocale.toLanguageTag().contains("Latn", ignoreCase = true) || defaultLocale.toString().contains("Latn", ignoreCase = true)) {
+            Locale.forLanguageTag("sr-Latn")
+        } else {
+            Locale.forLanguageTag("sr-Cyrl")
+        }
+    } else {
+        defaultLocale
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -85,7 +96,6 @@ fun CalendarScreen(
                     TextButton(onClick = onPrevious) {
                         Text("‹", style = MaterialTheme.typography.headlineMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
                     }
-                    val calendarLocale = if (Locale.getDefault().language == "sr") Locale.forLanguageTag("sr-Latn") else Locale.getDefault()
                     Text(
                         state.month.format(DateTimeFormatter.ofPattern("LLLL yyyy", calendarLocale)),
                         modifier = Modifier.weight(1f),
@@ -99,7 +109,6 @@ fun CalendarScreen(
                 }
             }
             items(DayOfWeek.entries) {
-                val calendarLocale = if (Locale.getDefault().language == "sr") Locale.forLanguageTag("sr-Latn") else Locale.getDefault()
                 Text(
                     it.getDisplayName(TextStyle.SHORT, calendarLocale),
                     modifier = Modifier.fillMaxWidth(),

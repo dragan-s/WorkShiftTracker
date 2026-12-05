@@ -44,4 +44,5 @@
     <string name="onboarding_title">Dobrodošli u Evidenciju smena</string>
     <string name="onboarding_desc">Ova aplikacija služi za jednostavno praćenje radnih smena (prva, druga, treća smena), bolovanja, slobodnih dana i godišnjih odmora.\n\nKlikom na bilo koji dan u kalendaru možete evidentirati ili promeniti status tog dana. U podešavanjima možete pratiti mesečnu statistiku i prilagoditi opcije.</string>
     <string name="onboarding_button">Razumem</string>
+    <string name="status_selected">Izabrano</string>
 </resources>

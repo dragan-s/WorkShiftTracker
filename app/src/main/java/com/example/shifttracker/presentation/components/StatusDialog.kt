@@ -75,7 +75,7 @@ fun StatusDialog(
                             )
                             if (isSelected) {
                                 Text(
-                                    text = "✓ Izabrano",
+                                    text = "✓ ${stringResource(R.string.status_selected)}",
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = contentColor

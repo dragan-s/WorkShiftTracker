@@ -60,7 +60,7 @@ class SettingsViewModel(
 
     fun onPickerDismiss() {
         savedStateHandle[KEY_SHOW_PICKER] = false
-        savedStateHandle.remove<Long>(KEY_PENDING_DATE)
+        savedStateHandle[KEY_PENDING_DATE] = null
     }
 
     fun onDatePicked(date: LocalDate) {
@@ -72,12 +72,12 @@ class SettingsViewModel(
         val epochDay = savedStateHandle.get<Long?>(KEY_PENDING_DATE) ?: return
         val date = LocalDate.ofEpochDay(epochDay)
         savedStateHandle[KEY_SHOW_PICKER] = false
-        savedStateHandle.remove<Long>(KEY_PENDING_DATE)
+        savedStateHandle[KEY_PENDING_DATE] = null
         viewModelScope.launch { updateStartDate(date) }
     }
 
     fun onCancelDate() {
         savedStateHandle[KEY_SHOW_PICKER] = false
-        savedStateHandle.remove<Long>(KEY_PENDING_DATE)
+        savedStateHandle[KEY_PENDING_DATE] = null
     }
 }
